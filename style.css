@@ -1,0 +1,145 @@
+/* Fuentes: Serif para títulos y Sans-serif para textos */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&display=swap');
+
+/* Variables Modo Claro (Default) */
+:root {
+    --bg-main: #fdfbfb;
+    --bg-section: #fdf2f4; /* Rosita muy pálido */
+    --bg-card: #ffffff;
+    --text-main: #2d2a2a;
+    --text-muted: #6c757d;
+    --rose-color: #d88390;
+    --rose-hover: #c46b77;
+    --navbar-bg: rgba(255, 255, 255, 0.95);
+    --footer-bg: #e8dcd8;
+    --cursor-color: #d88390;
+    --border-custom: #dee2e6;
+}
+
+/* Variables Modo Oscuro */
+body.dark-mode {
+    --bg-main: #121212;
+    --bg-section: #1e1e1e;
+    --bg-card: #2c2c2c;
+    --text-main: #f1f1f1;
+    --text-muted: #b0b0b0;
+    --navbar-bg: rgba(18, 18, 18, 0.95);
+    --footer-bg: #0a0a0a;
+    --cursor-color: #ffffff;
+    --border-custom: #444;
+}
+
+/* Tipografías y Base */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    padding-top: 60px;
+    cursor: none; /* Oculta el cursor de Windows */
+}
+
+.font-serif { font-family: 'Playfair Display', serif; }
+
+/* Transición suave al cambiar de tema */
+.transition-theme {
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Clases de colores dinámicos */
+.bg-section { background-color: var(--bg-section); }
+.bg-form { background-color: var(--bg-card); color: var(--text-main); }
+.bg-footer { background-color: var(--footer-bg); color: var(--text-main); }
+.text-rose { color: var(--rose-color) !important; }
+.bg-rose { background-color: var(--rose-color) !important; color: white !important;}
+.text-main { color: var(--text-main) !important; }
+.border-color-custom { border-color: var(--border-custom) !important; }
+
+.navbar-custom { background-color: var(--navbar-bg) !important; }
+.navbar-custom .nav-link, .navbar-custom .navbar-brand { color: var(--text-main) !important; }
+
+/* Hero Section */
+.hero-section {
+    min-height: 80vh;
+    background-color: var(--bg-main);
+}
+
+/* Tarjetas */
+.card {
+    background-color: var(--bg-card);
+    color: var(--text-main);
+}
+.card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.card-hover:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.08) !important;
+}
+
+/* Efecto Catálogo (Zoom Imagen) */
+.img-wrapper {
+    overflow: hidden;
+    border-radius: calc(.25rem - 1px) calc(.25rem - 1px) 0 0;
+}
+.card-img-top {
+    height: 280px;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.card-hover:hover .card-img-top { transform: scale(1.08); }
+
+/* Botones Personalizados */
+.btn-custom {
+    background-color: var(--rose-color) !important;
+    border-color: var(--rose-color) !important;
+    color: #fff !important;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+.btn-custom:hover {
+    background-color: var(--rose-hover) !important;
+    border-color: var(--rose-hover) !important;
+    transform: translateY(-2px);
+}
+.btn-outline-rose {
+    color: var(--rose-color);
+    border-color: var(--rose-color);
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+.btn-outline-rose:hover {
+    background-color: var(--rose-color);
+    color: #fff;
+}
+
+/* Formulario */
+.form-control {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    border: 1px solid var(--text-muted);
+}
+.form-control:focus {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    border-color: var(--rose-color);
+    box-shadow: 0 0 0 0.2rem rgba(216, 131, 144, 0.25);
+}
+
+/* ======= CURSOR ANIMADO ======= */
+.cursor-dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--cursor-color);
+}
+.cursor-outline {
+    width: 40px;
+    height: 40px;
+    border: 2px solid var(--cursor-color);
+}
+.cursor-dot, .cursor-outline {
+    position: fixed;
+    top: 0;
+    left: 0;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    z-index: 9999;
+    pointer-events: none; /* Vital para poder hacer clic en las cosas */
+}
